@@ -26,7 +26,8 @@ public class DupesCliTest : IDisposable
         var (exitCode, consoleOutput, _) = await RunCliAsync("dupes", filePath);
 
         exitCode.ShouldNotBe(0);
-        consoleOutput.ShouldContain("does not exist");
+        var normalizedOutput = string.Join(' ', consoleOutput.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        normalizedOutput.ShouldContain("does not exist");
     }
 
     [Fact]
