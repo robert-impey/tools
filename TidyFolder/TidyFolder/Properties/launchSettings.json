@@ -6,6 +6,10 @@
     "search %LOCAL_SCRIPTS%": {
       "commandName": "Project",
       "commandLineArgs": "search C:\\Users\\rober\\OneDrive\\local-scripts"
+    },
+    "Dupes": {
+      "commandName": "Project",
+      "commandLineArgs": "dupes \"C:\\Users\\rober\\Dropbox\\Camera Uploads\""
     }
   }
 }
