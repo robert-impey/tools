@@ -107,9 +107,9 @@ public static class SearchLogic
                 var timestamp = GetLogTime();
 
                 var logPath = Path.Combine(
-                    logsDir, $"{timestamp}-search-{safe}.log");
+                    logsDir, $"{timestamp}-siblings-{safe}.log");
                 var errPath = Path.Combine(
-                    logsDir, $"{timestamp}-search-{safe}.err");
+                    logsDir, $"{timestamp}-siblings-{safe}.err");
 
                 try
                 {

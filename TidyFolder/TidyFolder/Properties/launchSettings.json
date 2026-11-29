@@ -3,13 +3,13 @@
     "TidyFolder": {
       "commandName": "Project"
     },
-    "search %LOCAL_SCRIPTS%": {
-      "commandName": "Project",
-      "commandLineArgs": "search C:\\Users\\rober\\OneDrive\\local-scripts"
-    },
     "Dupes | DB | Cam Up": {
       "commandName": "Project",
       "commandLineArgs": "dupes \"C:\\Users\\rober\\Dropbox\\Camera Uploads\""
+    },
+    "siblings %LOCAL_SCRIPTS%": {
+      "commandName": "Project",
+      "commandLineArgs": "siblings C:\\Users\\rober\\OneDrive\\local-scripts"
     }
   }
 }

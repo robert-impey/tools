@@ -30,8 +30,8 @@ public static class TidyFolderApp
                 config.ConfigureConsole(console);
             }
 
-            config.AddCommand<Search.Command>("search")
-                .WithDescription("Recursively searches a directory tree for files with matching filename stems and extensions.");
+            config.AddCommand<Search.Command>("siblings")
+                .WithDescription("Finds sibling files in the same folder whose filename stems and extensions match.");
 
             config.AddCommand<Dupes.Command>("dupes")
                 .WithDescription("Finds duplicate files across one or more directories based on content checksum.");

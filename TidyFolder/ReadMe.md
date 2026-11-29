@@ -1,12 +1,12 @@
 # TidyFolder
 
-## `search` command
+## `siblings` command
 
-The `search` command scans a directory tree and reports files in the same folder that have matching extensions and one filename stem starts with the other. 
-It can be used to find related files such as `report.txt` and `report-final.txt`.
+The `siblings` command scans a directory tree and reports files in the same folder that have matching extensions and one filename stem starts with the other.
+It is useful for finding files left behind by sync conflicts, such as `report.txt` and `report (copy).txt`, or `readme.md` and `ReadMe-conflict.md`.
 
 ```text
-TidyFolder search [OPTIONS] <directory>
+TidyFolder siblings [OPTIONS] <directory>
 ```
 
 ### Arguments and options
@@ -17,8 +17,8 @@ TidyFolder search [OPTIONS] <directory>
 For example:
 
 ```text
-TidyFolder search "C:\\Documents"
-TidyFolder search --logs-dir "C:\\Logs" "C:\\Documents"
+TidyFolder siblings "C:\\Documents"
+TidyFolder siblings --logs-dir "C:\\Logs" "C:\\Documents"
 ```
 
 ### Matching and output
@@ -31,7 +31,7 @@ A file with no extension can match another extensionless file.
 Results are grouped by parent folder, with the two filenames listed under each folder. 
 If there are no matches, the command prints no results.
 
-If matches are found and `--logs-dir` is supplied, results are written to a UTF-8 log named `<timestamp>-search-<directory>.log`; an error log with the same timestamp and `.err` extension is also created. 
+If matches are found and `--logs-dir` is supplied, results are written to a UTF-8 log named `<timestamp>-siblings-<directory>.log`; an error log with the same timestamp and `.err` extension is also created.
 The directory portion of these filenames is sanitized for use as a filename.
 If a log file cannot be created, a warning is written to standard error. Without this option, results are written to standard output.
 

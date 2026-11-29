@@ -3,7 +3,7 @@ using Spectre.Console;
 
 namespace TidyFolder.Test;
 
-public class DupesCliTest : IDisposable
+public class CliTest : IDisposable
 {
     private readonly DirectoryInfo _tempDir = Directory.CreateTempSubdirectory("dupes_cli_test_");
 
@@ -45,6 +45,16 @@ public class DupesCliTest : IDisposable
 
         exitCode.ShouldBe(0);
         consoleOutput.ShouldContain("USAGE:");
+    }
+
+    [Fact]
+    public async Task SiblingsCommand_Help_PrintsUsage()
+    {
+        var (exitCode, consoleOutput, _) = await RunCliAsync("siblings", "--help");
+
+        exitCode.ShouldBe(0);
+        consoleOutput.ShouldContain("USAGE:");
+        consoleOutput.ShouldContain("siblings");
     }
 
     [Fact]
