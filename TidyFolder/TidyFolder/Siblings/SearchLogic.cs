@@ -159,14 +159,16 @@ public static class SearchLogic
         // This ensures the writer uses UTF-8 if it's a file stream
         // and hasn't been configured otherwise.
         output.WriteLine();
-        output.WriteLine($"--- Results for: {name} ---");
+        output.WriteLine($"# Results for: {name}");
+        output.WriteLine();
 
         foreach (var (file, other) in matches)
         {
             var parent = Path.GetDirectoryName(file.Path) ?? string.Empty;
-            output.WriteLine(parent);
-            output.WriteLine($"\t{file.Name}");
-            output.WriteLine($"\t{other.Name}");
+            output.WriteLine($"# {parent}");
+            output.WriteLine(file.Path);
+            output.WriteLine(other.Path);
+            output.WriteLine();
         }
 
         output.Flush();

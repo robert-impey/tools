@@ -28,7 +28,16 @@ A pair is reported when both files have exactly the same parent folder path (inc
 For example, `report.txt` and `Report-final.TXT` match. Files in parent folder paths that differ only by case are treated as being in different folders.
 A file with no extension can match another extensionless file.
 
-Results are grouped by parent folder, with the two filenames listed under each folder. 
+Results are grouped by parent folder. The output starts with `# Results for: <directory>`, followed by a `# <parent folder>` heading for each folder containing matches. Under each heading, the command prints the full paths of both matching files.
+
+```text
+# Results for: C:\Documents
+
+# C:\Documents
+C:\Documents\report.txt
+C:\Documents\report-final.txt
+```
+
 If there are no matches, the command prints no results.
 
 If matches are found and `--logs-dir` is supplied, results are written to a UTF-8 log named `<timestamp>-siblings-<directory>.log`; an error log with the same timestamp and `.err` extension is also created.

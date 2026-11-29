@@ -181,7 +181,11 @@ public class SearchLogicTest
             }
 
             var output = sw.ToString();
-            output.ShouldContain("--- Results for:");
+            output.ShouldContain($"# Results for: {searchDir.FullName}");
+            output.ShouldContain($"# {searchDir.FullName}");
+            output.ShouldContain(Path.Combine(searchDir.FullName, "a.txt"));
+            output.ShouldContain(Path.Combine(searchDir.FullName, "a1.txt"));
+            output.ShouldNotContain("\t");
         }
         finally
         {
@@ -215,11 +219,15 @@ public class SearchLogicTest
             }
 
             var stdout = sw.ToString();
-            stdout.ShouldNotContain("--- Results for:");
+            stdout.ShouldNotContain("# Results for:");
 
             var log = Directory.EnumerateFiles(logsDir, "*.log").Single();
             var content = File.ReadAllText(log);
-            content.ShouldContain("--- Results for:");
+            content.ShouldContain($"# Results for: {root.FullName}");
+            content.ShouldContain($"# {root.FullName}");
+            content.ShouldContain(Path.Combine(root.FullName, "a.txt"));
+            content.ShouldContain(Path.Combine(root.FullName, "a1.txt"));
+            content.ShouldNotContain("\t");
         }
         finally
         {
