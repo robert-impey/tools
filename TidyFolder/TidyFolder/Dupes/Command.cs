@@ -13,7 +13,7 @@ public sealed class Command(Func<TextWriter> getOutput) : AsyncCommand<CommandSe
             settings.Directories,
             cancellationToken: cancellationToken);
 
-        DupesLogic.PrintGroups(duplicateChecksums, settings.FindDupes, getOutput());
+        DupesLogic.PrintGroups(duplicateChecksums, getOutput());
 
         return 0;
     }

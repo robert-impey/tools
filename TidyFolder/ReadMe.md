@@ -46,16 +46,15 @@ TidyFolder dupes [OPTIONS] <directories>
 ### Arguments and options
 
 - `<directories>` – one or more required paths to existing directories to search recursively.
-- `-d|--dupes` — optional flag to suppress headers and checksums. For each group of identical files, it keeps the first file alphabetically and prints only the paths of subsequent duplicates, one per line.
 
 For example:
 
 ```text
 TidyFolder dupes "C:\Photos"
-TidyFolder dupes --dupes "C:\Photos" "C:\Backups"
+TidyFolder dupes "C:\Photos" "C:\Backups"
 ```
 
 ### Output
 
-By default, duplicate files are printed grouped under `--- Checksum: <sha256> ---` headers with paths sorted alphabetically and indented by 4 spaces. If no duplicates are found, it prints `No duplicate files found.`.
+By default, duplicate files are printed grouped under `# Checksum: <sha256>` headers with paths sorted alphabetically. If no duplicates are found, it prints `No duplicate files found.`.
 

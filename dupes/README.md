@@ -64,3 +64,4 @@ Delete all duplicates using xargs (Linux/macOS):
 ```bash
 dart run bin/dupes.dart --dupes /path/to/photos | xargs rm
 ```
+

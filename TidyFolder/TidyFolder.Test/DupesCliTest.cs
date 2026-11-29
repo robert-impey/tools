@@ -33,13 +33,9 @@ public class DupesCliTest : IDisposable
     [Fact]
     public async Task DupesCommand_WithNoDirectories_FailsWithError()
     {
-        var (exitCode1, consoleOutput1, _) = await RunCliAsync("dupes");
-        exitCode1.ShouldNotBe(0);
-        consoleOutput1.ShouldContain("directories");
-
-        var (exitCode2, consoleOutput2, _) = await RunCliAsync("dupes", "--dupes");
-        exitCode2.ShouldNotBe(0);
-        consoleOutput2.ShouldContain("directories");
+        var (exitCode, consoleOutput, _) = await RunCliAsync("dupes");
+        exitCode.ShouldNotBe(0);
+        consoleOutput.ShouldContain("directories");
     }
 
     [Fact]
@@ -49,7 +45,6 @@ public class DupesCliTest : IDisposable
 
         exitCode.ShouldBe(0);
         consoleOutput.ShouldContain("USAGE:");
-        consoleOutput.ShouldContain("--dupes");
     }
 
     [Fact]
@@ -63,24 +58,8 @@ public class DupesCliTest : IDisposable
         var (exitCode, _, commandOutput) = await RunCliAsync("dupes", _tempDir.FullName);
 
         exitCode.ShouldBe(0);
-        commandOutput.ShouldContain("--- Checksum:");
+        commandOutput.ShouldContain("# Checksum:");
         commandOutput.ShouldContain(file1);
-        commandOutput.ShouldContain(file2);
-    }
-
-    [Fact]
-    public async Task DupesCommand_WithDupesFlag_PrintsOnlySubsequentDuplicates()
-    {
-        var file1 = Path.Combine(_tempDir.FullName, "a.txt");
-        var file2 = Path.Combine(_tempDir.FullName, "b.txt");
-        await File.WriteAllTextAsync(file1, "duplicate data", TestContext.Current.CancellationToken);
-        await File.WriteAllTextAsync(file2, "duplicate data", TestContext.Current.CancellationToken);
-
-        var (exitCode, _, commandOutput) = await RunCliAsync("dupes", "--dupes", _tempDir.FullName);
-
-        exitCode.ShouldBe(0);
-        commandOutput.ShouldNotContain("--- Checksum:");
-        commandOutput.ShouldNotContain(file1);
         commandOutput.ShouldContain(file2);
     }
 

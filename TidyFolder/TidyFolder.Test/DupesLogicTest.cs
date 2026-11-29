@@ -123,7 +123,7 @@ public class DupesLogicTest : IDisposable
         using var writer = new StringWriter();
         var empty = new Dictionary<string, List<string>>();
 
-        DupesLogic.PrintGroups(empty, findDupes: false, output: writer);
+        DupesLogic.PrintGroups(empty, output: writer);
 
         writer.ToString().Trim().ShouldBe("No duplicate files found.");
     }
@@ -138,39 +138,22 @@ public class DupesLogicTest : IDisposable
             ["aaa"] = ["d.txt", "c.txt"],
         };
 
-        DupesLogic.PrintGroups(groups, findDupes: false, output: writer);
+        DupesLogic.PrintGroups(groups, output: writer);
 
         var lines = writer.ToString()
             .Split(Environment.NewLine, StringSplitOptions.None)
             .ToList();
 
-        lines.ShouldContain("--- Checksum: aaa ---");
-        lines.ShouldContain("--- Checksum: bbb ---");
+        lines.ShouldContain("# Checksum: aaa");
+        lines.ShouldContain("# Checksum: bbb");
 
-        var aaaIndex = lines.IndexOf("--- Checksum: aaa ---");
-        var bbbIndex = lines.IndexOf("--- Checksum: bbb ---");
+        var aaaIndex = lines.IndexOf("# Checksum: aaa");
+        var bbbIndex = lines.IndexOf("# Checksum: bbb");
         aaaIndex.ShouldBeLessThan(bbbIndex);
 
-        lines[aaaIndex + 1].ShouldBe("    c.txt");
-        lines[aaaIndex + 2].ShouldBe("    d.txt");
-        lines[bbbIndex + 1].ShouldBe("    a.txt");
-        lines[bbbIndex + 2].ShouldBe("    z.txt");
-    }
-
-    [Fact]
-    public void PrintGroups_FindDupesMode_PrintsOnlySubsequentSortedPaths()
-    {
-        using var writer = new StringWriter();
-        var groups = new Dictionary<string, List<string>>
-        {
-            ["aaa"] = ["c.txt", "a.txt", "b.txt"],
-        };
-
-        DupesLogic.PrintGroups(groups, findDupes: true, output: writer);
-
-        var lines = writer.ToString()
-            .Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
-
-        lines.ShouldBe(["b.txt", "c.txt"]);
+        lines[aaaIndex + 1].ShouldBe("c.txt");
+        lines[aaaIndex + 2].ShouldBe("d.txt");
+        lines[bbbIndex + 1].ShouldBe("a.txt");
+        lines[bbbIndex + 2].ShouldBe("z.txt");
     }
 }

@@ -89,7 +89,6 @@ public static class DupesLogic
     /// </summary>
     public static void PrintGroups(
         IReadOnlyDictionary<string, List<string>> duplicateChecksums,
-        bool findDupes,
         TextWriter? output = null)
     {
         output ??= Console.Out;
@@ -104,22 +103,12 @@ public static class DupesLogic
         {
             var sortedPaths = paths.OrderBy(p => p, StringComparer.Ordinal);
 
-            if (findDupes)
-            {
-                foreach (var path in sortedPaths.Skip(1))
-                {
-                    output.WriteLine(path);
-                }
-            }
-            else
-            {
-                output.WriteLine();
-                output.WriteLine($"--- Checksum: {checksum} ---");
+            output.WriteLine();
+            output.WriteLine($"# Checksum: {checksum}");
 
-                foreach (var path in sortedPaths)
-                {
-                    output.WriteLine($"    {path}");
-                }
+            foreach (var path in sortedPaths)
+            {
+                output.WriteLine(path);
             }
         }
     }
