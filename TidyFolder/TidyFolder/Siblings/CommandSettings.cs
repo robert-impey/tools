@@ -2,7 +2,7 @@ using System.ComponentModel;
 using Spectre.Console;
 using Spectre.Console.Cli;
 
-namespace TidyFolder.Search;
+namespace TidyFolder.Siblings;
 
 public class CommandSettings : Spectre.Console.Cli.CommandSettings
 {

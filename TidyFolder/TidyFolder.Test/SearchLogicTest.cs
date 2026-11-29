@@ -1,7 +1,7 @@
 using System.Text;
 using NSubstitute;
 using Shouldly;
-using TidyFolder.Search;
+using TidyFolder.Siblings;
 
 namespace TidyFolder.Test;
 

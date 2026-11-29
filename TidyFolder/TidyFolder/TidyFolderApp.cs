@@ -30,7 +30,7 @@ public static class TidyFolderApp
                 config.ConfigureConsole(console);
             }
 
-            config.AddCommand<Search.Command>("siblings")
+            config.AddCommand<Siblings.Command>("siblings")
                 .WithDescription("Finds sibling files in the same folder whose filename stems and extensions match.");
 
             config.AddCommand<Dupes.Command>("dupes")

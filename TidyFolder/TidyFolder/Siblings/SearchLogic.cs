@@ -1,4 +1,4 @@
-namespace TidyFolder.Search;
+namespace TidyFolder.Siblings;
 
 public static class SearchLogic
 {

@@ -1,6 +1,6 @@
 using Spectre.Console.Cli;
 
-namespace TidyFolder.Search;
+namespace TidyFolder.Siblings;
 
 public sealed class Command : AsyncCommand<CommandSettings>
 {
