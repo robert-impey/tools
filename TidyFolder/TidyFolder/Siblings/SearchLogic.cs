@@ -17,7 +17,7 @@ public static class SearchLogic
 
                     entries.Add(new DirEntry
                     {
-                        Path = path,
+                        Path = Path.GetFullPath(path),
                         Name = info.Name,
                         IsDir = false,
                         ModTime = info.LastWriteTime,
