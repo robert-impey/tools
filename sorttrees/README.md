@@ -8,26 +8,27 @@ This is useful for grouping items in a "to do" list.
 e.g.
 
     II Animals
-      2 Dogs
-      3 Cats
-      1 Fish
+        2 Dogs
+        3 Cats
+        1 Fish
     I Plants
-      b Nettles
-      c Oak
-      a Grass
+        b Nettles
+        c Oak
+        a Grass
   
 becomes
 
     I Plants
-      a Grass
-      b Nettles
-      c Oak
+        a Grass
+        b Nettles
+        c Oak
     II Animals
-      1 Fish
-      2 Dogs
-      3 Cats
+        1 Fish
+        2 Dogs
+        3 Cats
       
 Trees of grouped data can be of arbitrary depth.
+The opening example uses four spaces per indentation level.
 
 ## Usage
 

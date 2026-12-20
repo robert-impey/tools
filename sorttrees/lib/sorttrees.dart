@@ -48,38 +48,33 @@ String sortLines(List<String> lines, {bool separateTopLevel = false}) {
 }
 
 bool areLinesSortedTree(List<String> lines) {
-  final previousItemsByDepth = <String>[];
-  var previousLineDepth = 0;
-
+  final root = _Tree(null);
+  final stack = <_Tree>[root];
   for (var index = 0; index < lines.length; index++) {
-    final parsed = _parseLine(lines[index]);
-    if (parsed.depth < previousLineDepth) {
-      if (parsed.depth >= previousItemsByDepth.length) {
-        throw FormatException(
-          'Line ${index + 1} has invalid indentation depth.',
-        );
-      }
-      previousItemsByDepth.removeRange(
-        parsed.depth + 1,
-        previousItemsByDepth.length,
-      );
+    if (lines[index].trimRight().isEmpty) {
+      continue;
     }
-
-    if (parsed.depth == previousItemsByDepth.length) {
-      previousItemsByDepth.add(parsed.text);
-    } else if (parsed.depth < previousItemsByDepth.length) {
-      if (parsed.text.compareTo(previousItemsByDepth[parsed.depth]) < 0) {
-        return false;
-      }
-      previousItemsByDepth[parsed.depth] = parsed.text;
-    } else {
+    final parsed = _parseLine(lines[index]);
+    if (parsed.depth >= stack.length) {
       throw FormatException('Line ${index + 1} skips indentation depth.');
     }
-
-    previousLineDepth = parsed.depth;
+    final parent = stack[parsed.depth];
+    final child = _Tree(parsed.text);
+    parent.children.add(child);
+    stack
+      ..removeRange(parsed.depth + 1, stack.length)
+      ..add(child);
   }
-
-  return true;
+  _finalise(root);
+  final canonical = _writeTree(root);
+  final normalizedSource = lines
+      .where((line) => line.trimRight().isNotEmpty)
+      .map((line) {
+        final parsed = _parseLine(line);
+        return '${' ' * (parsed.depth * _indentationWidth)}${parsed.text}';
+      })
+      .join('\n');
+  return normalizedSource == canonical.trimRight();
 }
 
 _ParsedLine _parseLine(String line) {

@@ -26,6 +26,13 @@ void main() {
         throwsFormatException,
       );
     });
+
+    test('sorts matching sibling labels by their subtrees', () {
+      expect(
+        sortLines(['a', '    z', '    y', 'a', '    b', '    c']),
+        'a\n    b\n    c\na\n    y\n    z\n',
+      );
+    });
   });
 
   group('areLinesSortedTree', () {
@@ -50,6 +57,20 @@ void main() {
           '    c',
         ]),
         isFalse,
+      );
+    });
+
+    test('rejects matching sibling labels with unsorted subtrees', () {
+      expect(
+        areLinesSortedTree(['a', '    z', '    y', 'a', '    b', '    c']),
+        isFalse,
+      );
+    });
+
+    test('accepts matching sibling labels ordered by their subtrees', () {
+      expect(
+        areLinesSortedTree(['a', '    b', '    c', 'a', '    y', '    z']),
+        isTrue,
       );
     });
   });

@@ -60,7 +60,7 @@ Options:
     if (inPlace) {
       await file.writeAsString(output);
     } else {
-      stdout.write('$output ');
+      stdout.write(output);
     }
   } on FileSystemException catch (error) {
     stderr.writeln(error.message);

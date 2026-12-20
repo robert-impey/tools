@@ -20,7 +20,7 @@ void main() {
     final result = await _runCli([file.path, '--SeparateTopLevel']);
 
     expect(result.exitCode, 0);
-    expect(result.stdout, 'a\n\nb\n    a\n    z\n ');
+    expect(result.stdout, 'a\n\nb\n    a\n    z\n');
     expect(result.stderr, isEmpty);
   });
 
@@ -45,6 +45,18 @@ void main() {
     expect(result.exitCode, 0);
     expect(result.stdout, 'In place sorting requested but already sorted.\n');
     expect(await File('${file.path}.bak').exists(), isFalse);
+  });
+
+  test('sorts matching sibling labels by their subtrees in place', () async {
+    final file = File('${directory.path}${Platform.pathSeparator}tree.txt');
+    const original = 'a\n    z\n    y\na\n    b\n    c\n';
+    await file.writeAsString(original);
+
+    final result = await _runCli([file.path, '--InPlace']);
+
+    expect(result.exitCode, 0);
+    expect(await file.readAsString(), 'a\n    b\n    c\na\n    y\n    z\n');
+    expect(await File('${file.path}.bak').readAsString(), original);
   });
 }
 
