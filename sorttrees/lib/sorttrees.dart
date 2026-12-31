@@ -1,5 +1,6 @@
 import 'dart:io';
 
+// The program only supports space-based indentation (exactly 4 spaces per level). Tabs are not supported.
 const int _indentationWidth = 4;
 
 class _Tree {
